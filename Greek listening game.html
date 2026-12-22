@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greek listening game</title>
+<meta name="claude:search" content="A listening game for Modern Greek learners. You hear a Greek word or phrase spoken by your device's Greek voice and pick its English meaning, match five sounds to five meanings, or catch full spoken sentences where each wrong answer changes one detail. Missed words come back more often and collect in a review list. Styled like an Aegean island scene in deep sea blue and white.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#061a36);--ink:light-dark(#0b1f3a,#eef4ff);--soft:light-dark(#4a5d78,#a9bddb);--sea:light-dark(#0d4ea6,#082f66);--btn:light-dark(#fff,#123f80);--btnink:light-dark(#0b1f3a,#fff);--line:light-dark(#dbe4f1,#1d3d6b);--sun:#ffc93c;--bad:#e0444f;--sky1:light-dark(#1a5fb8,#06204a);--sky2:light-dark(#62aeea,#1b4f94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Commissioner,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:clamp(300px,30vw,340px);background:var(--sky1);color:#fff;overflow:hidden;padding-top:clamp(24px,4vw,44px)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative}
+.hero h1{font-weight:800;font-size:clamp(40px,7vw,56px);line-height:1.05;margin:0}
+.hero h1 small{display:block;font-size:17px;font-weight:600;opacity:.9;margin-top:6px}
+.hero p{margin:10px 0 0;max-width:30ch;font-size:17px}
+</style>
+<header class="hero band">
+<svg viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1667c4"/><stop offset="1" stop-color="#0a3f88"/></linearGradient>
+</defs>
+<rect width="1200" height="300" fill="url(#sky)"/>
+<circle cx="960" cy="78" r="44" fill="#ffc93c"/>
+<path d="M0 238 Q200 214 420 230 T820 226 L820 246 L0 246Z" fill="#9cc4ea" opacity=".55"/>
+<rect y="240" width="1200" height="60" fill="url(#sea)"/>
+<path d="M640 300 L660 232 Q720 196 800 200 L1200 172 L1200 300Z" fill="#c89a76"/>
+<path d="M640 300 L660 232 Q690 214 720 210 L700 300Z" fill="#a87a58"/>
+<g>
+<rect x="720" y="196" width="70" height="44" fill="#fff"/><rect x="790" y="196" width="18" height="44" fill="#d3deeb"/>
+<rect x="744" y="214" width="16" height="26" fill="#0d4ea6"/>
+<rect x="820" y="178" width="88" height="62" fill="#fff"/><rect x="908" y="178" width="20" height="62" fill="#d3deeb"/>
+<rect x="836" y="196" width="14" height="14" fill="#0d4ea6"/><rect x="872" y="196" width="14" height="14" fill="#0d4ea6"/>
+<rect x="940" y="168" width="64" height="72" fill="#fff"/><rect x="1004" y="168" width="16" height="72" fill="#d3deeb"/>
+<path d="M940 168 A32 32 0 0 1 1004 168Z" fill="#0d4ea6"/><path d="M972 136 A32 32 0 0 1 1004 168 L972 168Z" fill="#0a3f88"/>
+<rect x="970" y="122" width="4" height="16" fill="#fff"/><rect x="965" y="127" width="14" height="4" fill="#fff"/>
+<path d="M962 240 V212 A10 10 0 0 1 982 212 V240Z" fill="#0d4ea6"/>
+<rect x="1040" y="186" width="96" height="54" fill="#fff"/><rect x="1136" y="186" width="20" height="54" fill="#d3deeb"/>
+<rect x="1060" y="204" width="14" height="14" fill="#0d4ea6"/><rect x="1098" y="204" width="22" height="36" fill="#ffc93c"/>
+</g>
+<path d="M640 300 L1200 300 L1200 262 Q900 254 660 270Z" fill="#0a3f88" opacity=".35"/>
+</svg>
+<div class="wrap">
+<h1>Άκου <small>Listen</small></h1>
+<p>Hear Modern Greek, then match it to its meaning.</p>
+</div>
+</header>
+
+<style>
+.game{background:var(--sea);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.tabs,.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tab,.tool,.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:600}
+.tab[aria-pressed=true],.tool[aria-pressed=true],.chip[aria-pressed=true]{background:#fff;color:#0b1f3a;border-color:#fff}
+.chips{display:flex;gap:8px;padding-bottom:6px;margin-bottom:16px}
+.chips[hidden]{display:none}
+.chip{flex:none;min-height:40px;padding:6px 14px;font-size:15px}
+.vs{font-size:15px;margin:0 0 16px;opacity:.95;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vs select{min-height:40px;border-radius:10px;border:0;padding:4px 8px;background:#fff;color:#0b1f3a;font-size:16px;max-width:100%}
+.stage{background:rgba(255,255,255,.08);border-radius:22px;padding:clamp(18px,3vw,32px);min-height:340px}
+.stats{display:flex;gap:18px;font-size:15px}
+.stats b{font-size:22px;display:block;line-height:1.1}
+.play{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}
+.big{display:inline-flex;align-items:center;gap:12px;min-height:64px;padding:10px 26px 10px 18px;border-radius:999px;border:0;background:var(--sun);color:#0b1f3a;font-weight:800;font-size:20px}
+.big svg{width:30px;height:30px}
+.ghost{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:600}
+.gk{font-size:clamp(24px,4vw,34px);font-weight:800;line-height:1.2;min-height:1.2em;margin:8px 0 18px}
+.gk.long{font-size:clamp(20px,3vw,27px)}
+.gk.hid{opacity:.5;font-weight:600;font-size:17px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:60px;padding:12px 16px;border-radius:14px;border:0;background:var(--btn);color:var(--btnink);font-size:17px;font-weight:600}
+.opt i{flex:none;font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:var(--line)}
+.opt.ok{background:var(--sun);color:#0b1f3a}
+.opt.no{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.fb{min-height:1.6em;margin:16px 0 0;font-weight:600;font-size:17px}
+.next{margin-top:12px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cols div{display:grid;gap:10px;align-content:start}
+.snd{display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:600;text-align:left}
+.snd svg{flex:none;width:24px;height:24px}
+.snd.sel{background:var(--sun);color:#0b1f3a;border-color:var(--sun)}
+.snd.done,.opt.done{background:rgba(255,255,255,.16);color:#fff;border-color:transparent;cursor:default}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.start{text-align:center;padding-block:28px}
+.start p{max-width:46ch;margin:16px auto 0;opacity:.92}
+.hint{font-size:14px;opacity:.8;margin-top:18px}
+</style>
+<main class="game band">
+<div class="wrap">
+<div class="bar">
+<div class="tabs" role="group" aria-label="Game mode">
+<button class="tab" id="m-pick" data-m="pick">Listen &amp; pick</button>
+<button class="tab" id="m-match" data-m="match">Sound match</button>
+<button class="tab" id="m-sent" data-m="sent">Full sentences</button>
+</div>
+<div class="stats"><span><b id="s-score">0</b>score</span><span><b id="s-streak">0</b>streak</span><span><b id="s-best">0</b>best</span></div>
+</div>
+<div class="bar">
+<div class="tools">
+<button class="tool" id="t-slow">Slow voice</button>
+<button class="tool" id="t-gk">Show Greek text</button>
+</div>
+</div>
+<div class="chips scroll" id="chips" role="group" aria-label="Topics"></div>
+<p class="vs" id="vs">Checking for a Greek voice…</p>
+<section class="stage" id="G" aria-live="polite"></section>
+<p class="hint">Keys: 1–4 to answer, R to replay, Enter for next.</p>
+</div>
+</main>
+
+<style>
+.rev h2{font-size:clamp(28px,4vw,36px);line-height:1.05;margin:0 0 6px}
+.rev .sub{color:var(--soft);margin:0 0 18px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:2px solid var(--line);border-radius:14px}
+.row button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--sea);color:#fff;display:grid;place-items:center}
+.row button svg{width:20px;height:20px}
+.row b{display:block;font-size:18px}
+.row span{color:var(--soft);font-size:15px}
+.row em{margin-left:auto;font-style:normal;font-weight:800;color:var(--bad)}
+.clear{margin-top:16px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;font-weight:600}
+.foot{color:var(--soft);font-size:14px;margin-top:28px}
+</style>
+<section class="rev band">
+<div class="wrap">
+<h2>Words to review</h2>
+<p class="sub">Anything you miss lands here and comes back more often until you get it right.</p>
+<div class="list" id="rev"></div>
+<button class="clear" id="clear" hidden>Clear the list</button>
+<p class="foot">The Greek audio comes from your device's built-in text-to-speech voice, so how it sounds depends on your phone or computer.</p>
+</div>
+</section>
+
+<script>
+{
+const RAW={
+"Phrases":`Τι κάνεις;|How are you?
+Χάρηκα πολύ.|Nice to meet you.
+Δεν πειράζει.|It doesn't matter.
+Καλή όρεξη!|Enjoy your meal!
+Θα τα πούμε αύριο.|We'll talk tomorrow.
+Πόσο κάνει;|How much does it cost?
+Μπορείτε να με βοηθήσετε;|Can you help me?
+Δεν καταλαβαίνω.|I don't understand.
+Μιλάτε αγγλικά;|Do you speak English?
+Πού είναι η στάση του λεωφορείου;|Where is the bus stop?
+Θα ήθελα έναν καφέ.|I would like a coffee.
+Τον λογαριασμό, παρακαλώ.|The bill, please.
+Τι ώρα είναι;|What time is it?
+Έχω κλείσει δωμάτιο.|I have booked a room.
+Καλό ταξίδι!|Have a good trip!
+Περαστικά!|Get well soon!
+Συγγνώμη, άργησα.|Sorry, I'm late.
+Κάνει πολλή ζέστη σήμερα.|It's very hot today.
+Μου αρέσει πολύ.|I like it a lot.
+Δεν έχω χρόνο.|I don't have time.
+Τι θέλεις να φας;|What do you want to eat?
+Πάμε για μπάνιο;|Shall we go for a swim?
+Χρόνια πολλά!|Happy birthday!
+Καλή εβδομάδα!|Have a good week!`,
+"Verbs":`τρώω|I eat
+πίνω|I drink
+γράφω|I write
+διαβάζω|I read, I study
+ξυπνάω|I wake up
+κοιμάμαι|I sleep
+δουλεύω|I work
+ταξιδεύω|I travel
+αγοράζω|I buy
+πληρώνω|I pay
+περιμένω|I wait
+θυμάμαι|I remember
+ξεχνάω|I forget
+ψάχνω|I look for
+βρίσκω|I find
+μαγειρεύω|I cook
+κολυμπάω|I swim
+ανοίγω|I open
+κλείνω|I close
+καταλαβαίνω|I understand`,
+"Food":`το ψωμί|bread
+το τυρί|cheese
+το νερό|water
+το κρασί|wine
+η μπίρα|beer
+το ψάρι|fish
+το κοτόπουλο|chicken
+οι ντομάτες|tomatoes
+το αυγό|egg
+η σαλάτα|salad
+το γάλα|milk
+τα φρούτα|fruit
+το αλάτι|salt
+η ζάχαρη|sugar
+το λάδι|oil
+το παγωτό|ice cream`,
+"Time":`σήμερα|today
+αύριο|tomorrow
+χθες|yesterday
+μεθαύριο|the day after tomorrow
+προχθές|the day before yesterday
+πάντα|always
+ποτέ|never
+συχνά|often
+μερικές φορές|sometimes
+νωρίς|early
+αργά|late, slowly
+το πρωί|in the morning
+το βράδυ|in the evening
+η εβδομάδα|the week
+ο μήνας|the month
+ο χρόνος|the year, time`,
+"Travel":`το αεροδρόμιο|airport
+ο σταθμός|station
+το λιμάνι|port, harbour
+το πλοίο|ship, ferry
+το εισιτήριο|ticket
+η παραλία|beach
+το νησί|island
+το ξενοδοχείο|hotel
+το φαρμακείο|pharmacy
+η αγορά|market
+ο δρόμος|road, street
+αριστερά|left
+δεξιά|right
+ευθεία|straight ahead
+κοντά|near
+μακριά|far`,
+"Feelings":`κουρασμένος|tired
+χαρούμενος|happy
+λυπημένος|sad
+θυμωμένος|angry
+πεινάω|I'm hungry
+διψάω|I'm thirsty
+βαριέμαι|I'm bored
+φοβάμαι|I'm afraid
+εύκολο|easy
+δύσκολο|difficult
+ακριβό|expensive
+φτηνό|cheap
+ζεστό|hot, warm
+κρύο|cold
+όμορφο|beautiful`
+};
+const RAWS=`Αύριο το πρωί θα πάω στη λαϊκή να αγοράσω φρούτα.|Tomorrow morning I'll go to the farmers' market to buy fruit.|Yesterday morning I went to the farmers' market to buy fruit.|Tomorrow evening I'll go to the supermarket to buy vegetables.|Tomorrow morning I'll go to the bakery to buy bread.
+Δεν μπορώ να έρθω απόψε γιατί έχω πολλή δουλειά.|I can't come tonight because I have a lot of work.|I can come tonight because I don't have much work.|I couldn't come last night because I had a lot of work.|I can't come tomorrow because I have a lot of work.
+Η αδερφή μου μένει στη Θεσσαλονίκη εδώ και τρία χρόνια.|My sister has been living in Thessaloniki for three years.|My brother has been living in Thessaloniki for three years.|My sister lived in Thessaloniki for two years.|My sister will move to Thessaloniki in three years.
+Το πλοίο για τη Νάξο φεύγει στις οχτώ και μισή.|The ferry to Naxos leaves at half past eight.|The ferry to Naxos arrives at half past eight.|The ferry to Paros leaves at half past eight.|The ferry to Naxos leaves at half past seven.
+Μπορείτε να μιλάτε λίγο πιο αργά, παρακαλώ;|Could you speak a little more slowly, please?|Could you speak a little louder, please?|Could you speak a little faster, please?|Could you write it down, please?
+Χθες βράδυ φάγαμε σε μια ταβέρνα δίπλα στη θάλασσα.|Last night we ate at a tavern by the sea.|Last night they ate at a tavern by the sea.|Tonight we'll eat at a tavern by the sea.|Last night we ate at a tavern in the mountains.
+Ο γιατρός μού είπε να πίνω περισσότερο νερό.|The doctor told me to drink more water.|The doctor told me to drink less coffee.|My friend told me to drink more water.|The doctor told me to eat more fruit.
+Πόση ώρα κάνει το λεωφορείο μέχρι το κέντρο;|How long does the bus take to the city centre?|How much does the bus to the centre cost?|When does the bus to the centre leave?|Where does the bus to the centre stop?
+Αν βρέξει το Σάββατο, θα μείνουμε στο σπίτι.|If it rains on Saturday, we'll stay at home.|If it rains on Sunday, we'll stay at home.|If it's sunny on Saturday, we'll go to the beach.|Even if it rains on Saturday, we'll go out.
+Έχω χάσει τα κλειδιά μου και δεν μπορώ να μπω στο σπίτι.|I've lost my keys and I can't get into the house.|I've found my keys and I can get into the house.|I've lost my phone and I can't call anyone.|I've lost my keys and I can't start the car.
+Θα ήθελα ένα τραπέζι για τέσσερα άτομα, έξω αν γίνεται.|I'd like a table for four, outside if possible.|I'd like a table for two, outside if possible.|I'd like a table for four, inside if possible.|I'd like to book a room for four people.
+Θα κάνει ζέστη όλη την εβδομάδα.|It will be hot all week.|It was hot all week.|It will be cold all week.|It will be hot all weekend.
+Τα παιδιά παίζουν μπάλα στην πλατεία κάθε απόγευμα.|The children play football in the square every afternoon.|The children play football in the park every morning.|The children played football in the square yesterday afternoon.|The children play cards in the square every afternoon.
+Δεν έχω ξαναπάει στην Κρήτη, αλλά θέλω πολύ να πάω.|I've never been to Crete before, but I really want to go.|I've been to Crete many times, and I want to go again.|I've never been to Rhodes, but I really want to go.|I went to Crete last year, but I don't want to go back.
+Η φαρμακοποιός μού έδωσε κάτι για τον πονοκέφαλο.|The pharmacist gave me something for my headache.|The pharmacist gave me something for my stomach ache.|The doctor gave me something for my headache.|The pharmacist gave me something for my cough.
+Πρέπει να φύγω νωρίς γιατί έχω πτήση στις έξι.|I have to leave early because I have a flight at six.|I have to leave early because I have a meeting at six.|I don't have to leave early, because my flight is at six.|I have to leave early because I have a flight at seven.
+Μου αρέσει να διαβάζω βιβλία πριν κοιμηθώ.|I like to read books before I go to sleep.|I like to read books when I wake up.|I like to listen to music before I go to sleep.|I don't like reading books before I go to sleep.
+Ξέχασα να κλείσω το παράθυρο πριν φύγω.|I forgot to close the window before I left.|I forgot to close the door before I left.|I remembered to close the window before I left.|I forgot to open the window before I left.
+Ο Γιώργος δουλεύει σε ένα ξενοδοχείο στη Σαντορίνη κάθε καλοκαίρι.|Giorgos works at a hotel on Santorini every summer.|Giorgos works at a restaurant on Santorini every summer.|Giorgos worked at a hotel on Santorini last summer.|Giorgos works at a hotel on Mykonos every summer.
+Πόσα χρόνια μαθαίνεις ελληνικά;|How many years have you been learning Greek?|Why are you learning Greek?|Where did you learn Greek?|How old were you when you learned Greek?
+Θα σε πάρω τηλέφωνο μόλις φτάσω στο αεροδρόμιο.|I'll call you as soon as I get to the airport.|I'll call you as soon as I leave the airport.|Call me as soon as you get to the airport.|I'll call you as soon as I get to the station.
+Το μαγαζί είναι κλειστό την Κυριακή, αλλά ανοίγει τη Δευτέρα στις εννιά.|The shop is closed on Sunday, but it opens on Monday at nine.|The shop is open on Sunday, but it closes on Monday at nine.|The shop is closed on Saturday, but it opens on Sunday at nine.|The shop is closed on Sunday, but it opens on Monday at ten.
+Δεν πίνω καφέ το απόγευμα, γιατί μετά δεν μπορώ να κοιμηθώ.|I don't drink coffee in the afternoon, because then I can't sleep.|I drink coffee in the afternoon, because otherwise I fall asleep.|I don't drink coffee in the morning, because it makes me nervous.|I don't drink tea in the afternoon, because then I can't sleep.
+Η γιαγιά μου μαγειρεύει γεμιστά κάθε Κυριακή.|My grandmother cooks stuffed vegetables every Sunday.|My mother cooks stuffed vegetables every Sunday.|My grandmother cooks moussaka every Sunday.|My grandmother cooked stuffed vegetables last Sunday.
+Συγγνώμη, ξέρετε πού είναι το πιο κοντινό φαρμακείο;|Excuse me, do you know where the nearest pharmacy is?|Excuse me, do you know when the pharmacy opens?|Excuse me, do you know where the nearest bank is?|Excuse me, is the pharmacy far from here?
+Ήμασταν τόσο κουρασμένοι που κοιμηθήκαμε αμέσως.|We were so tired that we fell asleep straight away.|We were so hungry that we ate straight away.|They were so tired that they fell asleep straight away.|We were tired, but we couldn't sleep.
+Αν είχα περισσότερο χρόνο, θα μάθαινα να παίζω κιθάρα.|If I had more time, I would learn to play the guitar.|When I have more time, I'll learn to play the guitar.|If I had more money, I would buy a guitar.|If I had more time, I would learn to play the piano.
+Το εισιτήριο κοστίζει δεκαπέντε ευρώ για ενήλικες και πέντε για παιδιά.|The ticket costs fifteen euros for adults and five for children.|The ticket costs fifty euros for adults and five for children.|The ticket costs fifteen euros for adults, and children go free.|The ticket costs five euros for adults and fifteen for children.
+Περιμέναμε το λεωφορείο πάνω από μισή ώρα.|We waited for the bus for over half an hour.|We waited for the bus for almost an hour.|We waited for the taxi for over half an hour.|The bus waited for us for half an hour.
+Μόλις τελειώσω τη δουλειά, θα περάσω από το σπίτι σου.|As soon as I finish work, I'll stop by your house.|Before I start work, I'll stop by your house.|As soon as you finish work, stop by my house.|As soon as I finish work, I'll go straight home.`;
+const SENT=RAWS.trim().split('\n').map(l=>{const[g,e,...w]=l.split('|').map(s=>s.trim());return{g,e,w,c:'Sentences'}});
+const CATS=Object.keys(RAW);
+const D=CATS.flatMap(c=>RAW[c].trim().split('\n').map(l=>{const[g,e]=l.split('|');return{g:g.trim(),e:e.trim(),c}}));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
+const KEY='akou-v1';
+const S={mode:'pick',cats:CATS.slice(),slow:false,showGk:false,score:0,streak:0,best:0,miss:{},voice:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const G=$('#G');
+const synth=window.speechSynthesis||null;
+let V=[],checked=false,started=false,Q=null,M=null;
+
+const noVoice=()=>!synth||(checked&&!V.length);
+const gkOn=()=>S.showGk||noVoice();
+
+function loadV(){
+  if(synth){const all=synth.getVoices();if(all.length)checked=true;V=all.filter(v=>/^el([-_]|$)/i.test(v.lang))}
+  status();
+}
+function status(){
+  const el=$('#vs');
+  if(!synth){el.textContent="This browser can't play speech, so the Greek text is shown instead.";return}
+  if(!checked){el.textContent='Checking for a Greek voice…';return}
+  if(!V.length){el.textContent="No Greek voice was found on this device, so the Greek text is shown and the audio may sound wrong. You may be able to add a Greek voice in your device's text-to-speech settings.";return}
+  const best=V.find(v=>/enhanced|premium|βελτιωμ/i.test(v.name))||V.find(v=>!v.localService)||V[0];
+  if(!S.voicePicked||!V.some(v=>v.name===S.voice))S.voice=best.name;
+  el.innerHTML=`<label for="voice">Greek voice (${V.length} found):</label><select id="voice">${V.map(v=>`<option value="${esc(v.name)}"${v.name===S.voice?' selected':''}>${esc(v.name)}${v.localService?'':' (online)'}</option>`).join('')}</select><button class="ghost" id="vtest">Test voice</button>`;
+  $('#voice').onchange=e=>{S.voice=e.target.value;S.voicePicked=true;save();speak('Καλημέρα! Τι κάνεις σήμερα;')};
+  $('#vtest').onclick=()=>speak('Καλημέρα! Τι κάνεις σήμερα;');
+}
+function speak(t,slow){
+  if(!synth)return;
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang='el-GR';
+  const v=V.find(x=>x.name===S.voice)||V[0];
+  if(v)u.voice=v;
+  u.rate=(slow||S.slow)?0.6:0.95;
+  synth.speak(u);
+}
+
+function stats(){$('#s-score').textContent=S.score;$('#s-streak').textContent=S.streak;$('#s-best').textContent=S.best}
+function mark(ok,item){
+  if(ok){S.score++;S.streak++;S.best=Math.max(S.best,S.streak);if(S.miss[item.g]){S.miss[item.g]--;if(!S.miss[item.g])delete S.miss[item.g]}}
+  else{S.streak=0;S.miss[item.g]=(S.miss[item.g]||0)+1}
+  save();stats();review();
+}
+function pool(){const p=D.filter(d=>S.cats.includes(d.c));return p.length>=5?p:D}
+
+function newQ(){
+  const sent=S.mode==='sent';
+  const p=sent?SENT:pool();
+  const missed=p.filter(d=>S.miss[d.g]>0&&(!Q||d!==Q.t));
+  let t;
+  if(missed.length&&Math.random()<.4)t=rand(missed);
+  else{do{t=rand(p)}while(Q&&t===Q.t&&p.length>1)}
+  let others=p.filter(d=>d.c===t.c&&d.e!==t.e);
+  if(others.length<3)others=p.filter(d=>d.e!==t.e);
+  const picked=[];
+  for(const d of shuffle(others)){if(!picked.some(x=>x.e===d.e))picked.push(d);if(picked.length===3)break}
+  Q={t,opts:shuffle(sent?[t,...t.w.map(e=>({e}))]:[t,...picked]),done:false,pick:-1};
+  renderPick();speak(t.g);
+}
+function renderPick(){
+  const show=gkOn()||Q.done;
+  G.innerHTML=`<div class="play"><button class="big" id="play">${SPK}Play again</button><button class="ghost" id="slow">Play slowly</button></div>
+  <p class="gk${show?'':' hid'}${Q.t.w?' long':''}" lang="el">${show?esc(Q.t.g):Q.t.w?'Listen to the whole sentence. Each wrong answer changes one detail.':'What did you hear?'}</p>
+  <div class="opts">${Q.opts.map((o,i)=>{let c='';if(Q.done){c=o===Q.t?' ok':i===Q.pick?' no':' dim'}return`<button class="opt${c}" data-i="${i}"><i>${i+1}</i>${esc(o.e)}</button>`}).join('')}</div>
+  <p class="fb" id="fb">${Q.done?(Q.opts[Q.pick]===Q.t?'Σωστά! That\'s right.':'Not quite. It means “'+esc(Q.t.e)+'”.'):''}</p>
+  ${Q.done?'<button class="big next" id="next">Next</button>':''}`;
+  $('#play').onclick=()=>speak(Q.t.g);
+  $('#slow').onclick=()=>speak(Q.t.g,true);
+  G.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  const n=$('#next');if(n){n.onclick=newQ;n.focus()}
+}
+function answer(i){
+  if(!Q||Q.done||!Q.opts[i])return;
+  Q.done=true;Q.pick=i;
+  mark(Q.opts[i]===Q.t,Q.t);
+  renderPick();speak(Q.t.g);
+}
+
+function newM(){
+  const items=[];
+  for(const d of shuffle(pool())){if(!items.some(x=>x.e===d.e))items.push(d);if(items.length===5)break}
+  M={items,right:shuffle(items),sel:-1,done:[],tried:[],bad:-1,msg:'Tap a sound to hear it, then tap what it means.'};
+  renderMatch();
+}
+function renderMatch(){
+  const all=M.done.length===M.items.length;
+  G.innerHTML=`<div class="cols"><div>${M.items.map((d,i)=>{const dn=M.done.includes(i);return`<button class="snd${dn?' done':''}${M.sel===i?' sel':''}" data-l="${i}">${SPK}<span${dn||gkOn()?' lang="el"':''}>${dn||gkOn()?esc(d.g):'Sound '+(i+1)}</span></button>`}).join('')}</div>
+  <div>${M.right.map((d,j)=>{const dn=M.done.includes(M.items.indexOf(d));return`<button class="opt${dn?' done':''}${M.bad===j?' no shake':''}" data-r="${j}">${esc(d.e)}</button>`}).join('')}</div></div>
+  <p class="fb">${esc(M.msg)}</p>${all?'<button class="big next" id="next">Next round</button>':''}`;
+  M.bad=-1;
+  G.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;speak(M.items[i].g);if(M.done.includes(i))return;M.sel=i;M.msg='Now tap what it means.';renderMatch()});
+  G.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>pickR(+b.dataset.r));
+  const n=$('#next');if(n){n.onclick=newM;n.focus()}
+}
+function pickR(j){
+  const d=M.right[j],i=M.items.indexOf(d);
+  if(M.done.includes(i))return;
+  if(M.sel<0){M.msg='Tap a sound first.';renderMatch();return}
+  if(i===M.sel){
+    M.done.push(i);
+    if(!M.tried.includes(i))mark(true,d);
+    M.msg=M.done.length===M.items.length?'All matched! Σωστά!':d.g+' = '+d.e;
+    M.sel=-1;
+  }else{
+    if(!M.tried.includes(M.sel)){M.tried.push(M.sel);mark(false,M.items[M.sel])}
+    M.bad=j;M.msg='Not that one. Listen again and try another.';
+  }
+  renderMatch();
+}
+
+function review(){
+  const ks=Object.keys(S.miss).sort((a,b)=>S.miss[b]-S.miss[a]);
+  const rows=ks.map(g=>D.find(d=>d.g===g)||SENT.find(d=>d.g===g)).filter(Boolean);
+  $('#rev').innerHTML=rows.length?rows.map(d=>`<div class="row"><button aria-label="Play ${esc(d.g)}" data-g="${esc(d.g)}">${SPK}</button><div><b lang="el">${esc(d.g)}</b><span>${esc(d.e)}</span></div><em title="times missed">×${S.miss[d.g]}</em></div>`).join(''):'<p class="sub">Nothing here yet.</p>';
+  $('#rev').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>speak(b.dataset.g));
+  $('#clear').hidden=!rows.length;
+}
+
+function start(){
+  G.innerHTML=`<div class="start"><button class="big" id="go">${SPK}Start listening</button><p>Turn your sound on. You'll hear a Greek word or phrase and choose what it means. In Sound match, you pair five sounds with five meanings.</p></div>`;
+  $('#go').onclick=()=>{started=true;loadV();go()};
+}
+function go(){if(!started)return start();S.mode==='match'?newM():newQ()}
+function ui(){
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.mode));
+  $('#t-slow').setAttribute('aria-pressed',S.slow);
+  $('#t-gk').setAttribute('aria-pressed',S.showGk);
+  $('#chips').hidden=S.mode==='sent';
+  const all=S.cats.length===CATS.length;
+  $('#chips').innerHTML=`<button class="chip" data-c="*" aria-pressed="${all}">All topics</button>`+CATS.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${!all&&S.cats.includes(c)}">${c}</button>`).join('');
+  $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+    const c=b.dataset.c;
+    if(c==='*')S.cats=CATS.slice();
+    else if(all)S.cats=[c];
+    else if(S.cats.includes(c)){S.cats=S.cats.filter(x=>x!==c);if(!S.cats.length)S.cats=CATS.slice()}
+    else S.cats.push(c);
+    save();ui();if(started)go();
+  });
+}
+function rerender(){if(!started)return;if(S.mode==='match'&&M)renderMatch();else if(Q)renderPick()}
+
+function init(d){
+  if(d&&typeof d==='object')Object.assign(S,d);
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;save();ui();go()});
+  $('#t-slow').onclick=()=>{S.slow=!S.slow;save();ui()};
+  $('#t-gk').onclick=()=>{S.showGk=!S.showGk;save();ui();rerender()};
+  $('#clear').onclick=()=>{S.miss={};save();review()};
+  addEventListener('keydown',e=>{
+    if(!started||e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(S.mode==='pick'&&Q){
+      if(/^[1-4]$/.test(e.key))answer(+e.key-1);
+      else if(e.key==='r'||e.key==='R')speak(Q.t.g);
+    }
+  });
+  if(synth){synth.onvoiceschanged=()=>{loadV();rerender()};setTimeout(()=>{checked=true;loadV();rerender()},1500)}
+  loadV();ui();stats();review();start();
+  window.claude?.hot?.snapshot?.(()=>({mode:S.mode,cats:S.cats,slow:S.slow,showGk:S.showGk}));
+}
+const hot=window.claude?.hot;
+hot?.ready?hot.ready(init):init(hot?.data??{});
+}
+</script>
+</body>
+</html>
